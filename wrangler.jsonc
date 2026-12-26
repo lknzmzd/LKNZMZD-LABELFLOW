@@ -1,0 +1,19 @@
+{
+  "$schema": "./node_modules/wrangler/config-schema.json",
+  "name": "lknzmzd-labelflow",
+  "main": "./worker.mjs",
+  "compatibility_date": "2026-06-01",
+  "workers_dev": true,
+  "assets": {
+    "directory": "./dist",
+    "binding": "ASSETS",
+    "html_handling": "force-trailing-slash",
+    "not_found_handling": "404-page",
+    "run_worker_first": ["/api/*"],
+  },
+  "durable_objects": {
+    "bindings": [{ "name": "ACCOUNTS", "class_name": "LabelAccount" }],
+  },
+  "migrations": [{ "tag": "v1", "new_sqlite_classes": ["LabelAccount"] }],
+  "vars": { "SITE_ORIGIN": "https://labelflow.lknzmzd.com" },
+}
